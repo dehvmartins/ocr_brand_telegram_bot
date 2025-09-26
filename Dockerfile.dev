@@ -1,0 +1,29 @@
+# This Dockerfile is for development and not optimized for production.
+# It prioritizes live reloading and a good developer experience.
+
+ARG ELIXIR_VERSION=1.18.4
+ARG ERLANG_VERSION=27.3
+
+# Use an official image with Elixir and Erlang pre-installed
+FROM hexpm/elixir:${ELIXIR_VERSION}-erlang-${ERLANG_VERSION}-debian-bookworm-slim AS dev
+
+# Install build tools and inotify-tools for file watching
+RUN apt-get update && apt-get install -y build-essential git inotify-tools curl unzip nodejs npm \
+    && apt-get clean && rm -f /var/lib/apt/lists/*_*
+
+# Set the working directory
+WORKDIR /app
+
+# Install Hex and Rebar
+RUN mix local.hex --force && mix local.rebar --force
+
+# Copy mix files and fetch all dependencies (including dev and test)
+COPY mix.exs mix.lock ./
+RUN mix deps.get
+
+# Copy the rest of the application source
+COPY . .
+
+# The command to start the server will be in docker-compose.override.yml
+# This allows for live reloading.
+EXPOSE 4000

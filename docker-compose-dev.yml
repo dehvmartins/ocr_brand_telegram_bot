@@ -1,0 +1,27 @@
+# docker-compose.override.yml
+# This file contains development-specific overrides for docker-compose.yml
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      # Prevent host node_modules from overwriting the container's
+      - /app/assets/node_modules
+      - /app/deps
+      - /app/_build
+    command: ["/bin/sh", "-c", "mix phx.server"]
+    environment:
+      - PHOENIX_HOST=localhost
+      - MIX_ENV=dev
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

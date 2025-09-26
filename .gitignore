@@ -1,0 +1,40 @@
+# Dependencies and build artifacts
+/deps
+/_build
+/cover
+/doc
+*.ez
+*.tar
+
+# Compiled static assets
+/priv/static/assets
+# The manifest file is not needed in version control.
+/priv/static/cache_manifest.json
+
+# Local configuration and secrets
+/config/*.secret.exs
+
+# Logs
+*.log
+
+# Temporary files
+/tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor-specific files
+/.idea
+/.vscode
+/.elixir_ls
+
+# Erlang crash dumps
+erl_crash.dump
+/.fetch
+
+# NPM/Yarn artifacts (if they were used)
+/assets/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

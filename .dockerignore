@@ -1,0 +1,10 @@
+.dockerignore
+.elixir_ls
+.idea
+.vscode
+build
+deps
+priv/static/assets.*
+priv/static/cache_manifest.json
+node_modules
+test
